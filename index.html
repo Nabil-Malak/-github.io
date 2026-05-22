@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabil Malak | Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f5f7ff;--bg2:#eef1ff;--bg3:#ffffff;
+    --accent:#6c63ff;--accent2:#f857a6;
+    --text:#1a1a2e;--muted:#666;--border:#dde1ff
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  body.en{font-family:'Poppins',sans-serif}
+
+  /* LANG TOGGLE */
+  .lang-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:8px 20px;border-radius:50px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:.3s}
+  .lang-btn:hover{opacity:.85;transform:scale(1.05)}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;z-index:100;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(245,247,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .logo{font-size:1.3rem;font-weight:900;color:var(--accent)}
+  .nav-links{display:flex;gap:24px;list-style:none;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.93rem;transition:.3s}
+  .nav-links a:hover{color:var(--accent)}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(248,87,166,.18) 0%,rgba(108,99,255,.13) 50%,transparent 70%)}
+  .hero-content{position:relative;z-index:1;max-width:700px}
+  .badge{display:inline-block;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.25);color:var(--accent);padding:6px 18px;border-radius:50px;font-size:.85rem;margin-bottom:24px}
+  h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.2;margin-bottom:20px}
+  h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .tagline{font-size:1.1rem;color:var(--muted);margin-bottom:36px;max-width:560px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 28px;border-radius:10px;font-family:inherit;font-size:.97rem;font-weight:700;cursor:pointer;text-decoration:none;transition:.3s}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none}
+  .btn-primary:hover{opacity:.88;transform:translateY(-2px)}
+  .btn-outline{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+  .btn-outline:hover{background:var(--accent);color:#fff}
+
+  /* SECTIONS */
+  section{padding:90px 5%}
+  .sec-title{font-size:2rem;font-weight:900;margin-bottom:10px}
+  .sec-line{width:50px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;margin-bottom:50px}
+
+  /* ABOUT */
+  #about{background:var(--bg2)}
+  .about-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:36px;max-width:750px;font-size:1.05rem;color:#444;line-height:2;box-shadow:0 4px 24px rgba(108,99,255,.07)}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+  .skill-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px 20px;text-align:center;transition:.3s;box-shadow:0 2px 12px rgba(108,99,255,.06)}
+  .skill-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 28px rgba(108,99,255,.15)}
+  .skill-icon{font-size:2.4rem;margin-bottom:12px}
+  .skill-name{font-weight:700;font-size:1rem}
+  .skill-bar-wrap{background:#e0e4ff;border-radius:50px;height:6px;margin-top:12px;overflow:hidden}
+  .skill-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  /* PROJECTS */
+  #projects{background:var(--bg2)}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+  .proj-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.3s;box-shadow:0 2px 12px rgba(108,99,255,.06)}
+  .proj-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 32px rgba(108,99,255,.13)}
+  .proj-img{width:100%;height:160px;background:linear-gradient(135deg,#e0e4ff,#fce4f5);display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .proj-body{padding:22px}
+  .proj-title{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+  .proj-desc{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  .proj-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:rgba(108,99,255,.1);color:var(--accent);padding:4px 12px;border-radius:50px;font-size:.78rem;font-weight:600}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;max-width:700px}
+  .contact-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--text);transition:.3s;box-shadow:0 2px 12px rgba(108,99,255,.06)}
+  .contact-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(108,99,255,.13)}
+  .contact-icon{font-size:1.8rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(108,99,255,.1);border-radius:12px;flex-shrink:0}
+  .contact-label{font-size:.8rem;color:var(--muted)}
+  .contact-val{font-weight:700;font-size:.95rem}
+
+  footer{text-align:center;padding:30px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+  footer span{color:var(--accent);font-weight:700}
+
+  .fade{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+  .fade.show{opacity:1;transform:none}
+
+  [data-ar],[data-en]{transition:opacity .2s}
+
+  @media(max-width:600px){h1{font-size:2rem}.nav-links{gap:14px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">NM</div>
+  <ul class="nav-links">
+    <li><a href="#about"><span data-ar>من أنا</span><span data-en style="display:none">About</span></a></li>
+    <li><a href="#skills"><span data-ar>مهاراتي</span><span data-en style="display:none">Skills</span></a></li>
+    <li><a href="#projects"><span data-ar>أعمالي</span><span data-en style="display:none">Projects</span></a></li>
+    <li><a href="#contact"><span data-ar>تواصل</span><span data-en style="display:none">Contact</span></a></li>
+    <li><button class="lang-btn" onclick="toggleLang()">EN</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="badge">
+      <span data-ar>👋 أهلاً، أنا</span>
+      <span data-en style="display:none">👋 Hi, I'm</span>
+    </div>
+    <h1>Nabil <span>Malak</span></h1>
+    <p class="tagline">
+      <span data-ar>أحوّل الأفكار إلى مواقع وتطبيقات بتصميم عصري وتجربة مميزة.</span>
+      <span data-en style="display:none">I turn ideas into websites and apps with modern design and outstanding experiences.</span>
+    </p>
+    <div class="btns">
+      <a href="#projects" class="btn btn-primary">
+        <span data-ar>شوف أعمالي</span>
+        <span data-en style="display:none">View My Work</span>
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <span data-ar>تواصل معي</span>
+        <span data-en style="display:none">Contact Me</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-title fade">
+    <span data-ar>من أنا</span><span data-en style="display:none">About Me</span>
+  </div>
+  <div class="sec-line"></div>
+  <div class="about-box fade">
+    <span data-ar>طموحي هو أن أصبح مطورًا محترفًا أقدم أعمالًا مميزة تجمع بين التصميم العصري والأداء القوي، وأسعى دائمًا لاكتساب الخبرة وتطوير مهاراتي في البرمجة وتطوير المواقع.</span>
+    <span data-en style="display:none">My ambition is to become a professional developer who delivers outstanding work combining modern design with powerful performance. I always strive to gain experience and develop my skills in programming and web development.</span>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-title fade">
+    <span data-ar>مهاراتي</span><span data-en style="display:none">My Skills</span>
+  </div>
+  <div class="sec-line"></div>
+  <div class="skills-grid">
+    <div class="skill-card fade">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card fade">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">C#</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card fade">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-title fade">
+    <span data-ar>أعمالي</span><span data-en style="display:none">My Projects</span>
+  </div>
+  <div class="sec-line"></div>
+  <div class="projects-grid">
+    <div class="proj-card fade">
+      <div class="proj-img">🛒</div>
+      <div class="proj-body">
+        <div class="proj-title"><span data-ar>مشروع 1</span><span data-en style="display:none">Project 1</span></div>
+        <div class="proj-desc">
+          <span data-ar>وصف المشروع هنا — يمكنك التعديل عليه وإضافة تفاصيل مشاريعك الحقيقية.</span>
+          <span data-en style="display:none">Project description here — you can edit and add your real project details.</span>
+        </div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">HTML</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-img">💻</div>
+      <div class="proj-body">
+        <div class="proj-title"><span data-ar>مشروع 2</span><span data-en style="display:none">Project 2</span></div>
+        <div class="proj-desc">
+          <span data-ar>وصف المشروع هنا — يمكنك التعديل عليه وإضافة تفاصيل مشاريعك الحقيقية.</span>
+          <span data-en style="display:none">Project description here — you can edit and add your real project details.</span>
+        </div>
+        <div class="proj-tags"><span class="tag">C#</span><span class="tag">HTML</span></div>
+      </div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-img">📱</div>
+      <div class="proj-body">
+        <div class="proj-title"><span data-ar>مشروع 3</span><span data-en style="display:none">Project 3</span></div>
+        <div class="proj-desc">
+          <span data-ar>وصف المشروع هنا — يمكنك التعديل عليه وإضافة تفاصيل مشاريعك الحقيقية.</span>
+          <span data-en style="display:none">Project description here — you can edit and add your real project details.</span>
+        </div>
+        <div class="proj-tags"><span class="tag">Python</span><span class="tag">C#</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-title fade">
+    <span data-ar>تواصل معي</span><span data-en style="display:none">Contact Me</span>
+  </div>
+  <div class="sec-line"></div>
+  <div class="contact-grid">
+    <a href="https://wa.me/201205968370" target="_blank" class="contact-card fade">
+      <div class="contact-icon">💬</div>
+      <div>
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-val">01205968370</div>
+      </div>
+    </a>
+    <a href="https://www.facebook.com/share/1D1L9qS51B/" target="_blank" class="contact-card fade">
+      <div class="contact-icon">📘</div>
+      <div>
+        <div class="contact-label">Facebook</div>
+        <div class="contact-val">Nabil Malak</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span data-ar>صُنع بـ <span>♥</span> بواسطة <span>Nabil Malak</span> &copy; 2025</span>
+  <span data-en style="display:none">Made with <span>♥</span> by <span>Nabil Malak</span> &copy; 2025</span>
+</footer>
+
+<script>
+  let isAr = true;
+
+  function toggleLang() {
+    isAr = !isAr;
+    const html = document.documentElement;
+    const btn = document.querySelector('.lang-btn');
+
+    if (isAr) {
+      html.setAttribute('lang','ar');
+      html.setAttribute('dir','rtl');
+      document.body.classList.remove('en');
+      btn.textContent = 'EN';
+    } else {
+      html.setAttribute('lang','en');
+      html.setAttribute('dir','ltr');
+      document.body.classList.add('en');
+      btn.textContent = 'AR';
+    }
+
+    document.querySelectorAll('[data-ar]').forEach(e => e.style.display = isAr ? '' : 'none');
+    document.querySelectorAll('[data-en]').forEach(e => e.style.display = isAr ? 'none' : '');
+  }
+
+  // Fade in on scroll
+  const obs = new IntersectionObserver(els => {
+    els.forEach(e => { if(e.isIntersecting) e.target.classList.add('show') })
+  }, {threshold: 0.15});
+  document.querySelectorAll('.fade').forEach(e => obs.observe(e));
+</script>
+</body>
+</html>
